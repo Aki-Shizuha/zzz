@@ -1,0 +1,57 @@
+# Default configuration for Landmark-to-Blendshape Transformer training
+
+# Model architecture
+model:
+  model_type: standard  # Options: 'standard', 'streaming'
+  num_landmarks: 468  # MediaPipe: 468, OpenSeeFace: 70
+  embed_dim: 256
+  num_transformer_layers: 6
+  num_heads: 8
+  num_arkit_blendshapes: 52
+  num_custom_blendshapes: 20
+  seq_len: 15
+  dropout: 0.1
+  bidirectional: false  # Set to true for offline processing
+  use_adaptive_features: false
+  use_adaptive_style: false
+  use_symmetry: true
+  window_size: 15  # For streaming mode
+
+# Loss function configuration
+loss:
+  reconstruction_weight: 1.0
+  symmetry_weight: 0.5
+  smoothing_weight: 0.3
+  constraint_weight: 0.2
+  perceptual_weight: 0.5
+  reconstruction_loss_type: mse  # Options: 'mse', 'mae', 'smooth_l1'
+
+# Data configuration
+data:
+  train_path: data/train.hdf5
+  val_path: data/val.hdf5
+  format: hdf5  # Options: 'hdf5', 'npz', 'json'
+  augment_train: true
+
+# Training configuration
+training:
+  output_dir: outputs/default_experiment
+  num_epochs: 100
+  batch_size: 32  # Adjust based on GPU memory (RTX 4080 can handle 64-128)
+  num_workers: 4
+  use_amp: true  # Mixed precision training (recommended for RTX 4080)
+  save_interval: 5
+  early_stopping_patience: 20
+
+# Optimizer configuration
+optimizer:
+  type: adamw  # Options: 'adam', 'adamw', 'sgd'
+  lr: 0.0001
+  weight_decay: 0.01
+  betas: [0.9, 0.999]
+
+# Learning rate scheduler
+scheduler:
+  type: reduce_on_plateau  # Options: 'step', 'cosine', 'reduce_on_plateau'
+  factor: 0.5
+  patience: 10

@@ -1,0 +1,57 @@
+# Configuration for R18/Exaggerated Expression Training
+# This config emphasizes style variation and exaggerated expressions
+
+# Model architecture
+model:
+  model_type: standard
+  num_landmarks: 468
+  embed_dim: 320  # Larger for capturing complex expressions
+  num_transformer_layers: 8  # More layers for complex patterns
+  num_heads: 10
+  num_arkit_blendshapes: 52
+  num_custom_blendshapes: 30  # More custom blendshapes for R18 expressions
+  seq_len: 20  # Longer sequences for smoother transitions
+  dropout: 0.15  # Higher dropout for better generalization
+  bidirectional: true  # Use bidirectional for offline processing
+  use_adaptive_features: true  # Enable adaptive features
+  use_adaptive_style: true  # Enable adaptive stylization
+  use_symmetry: false  # Disable symmetry for asymmetric expressions
+
+# Loss function configuration
+loss:
+  reconstruction_weight: 1.0
+  symmetry_weight: 0.1  # Lower for allowing asymmetric R18 expressions
+  smoothing_weight: 0.5  # Higher to prevent jitter in exaggerated motions
+  constraint_weight: 0.1  # Lower to allow extreme expressions
+  perceptual_weight: 0.8  # Higher emphasis on perceptual quality
+  reconstruction_loss_type: smooth_l1
+
+# Data configuration
+data:
+  train_path: data/r18_train.hdf5
+  val_path: data/r18_val.hdf5
+  format: hdf5
+  augment_train: true
+
+# Training configuration
+training:
+  output_dir: outputs/r18_exaggerated
+  num_epochs: 150
+  batch_size: 48  # Adjusted for larger model
+  num_workers: 6
+  use_amp: true
+  save_interval: 5
+  early_stopping_patience: 25
+
+# Optimizer configuration
+optimizer:
+  type: adamw
+  lr: 0.00005  # Lower learning rate for stability
+  weight_decay: 0.02
+  betas: [0.9, 0.999]
+
+# Learning rate scheduler
+scheduler:
+  type: cosine
+  T_max: 150
+  eta_min: 0.000001
