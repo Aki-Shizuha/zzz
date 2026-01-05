@@ -14,7 +14,14 @@ from .metrics import (
     MetricsTracker
 )
 
+from .osc_client import (
+    OSCMessage,
+    VRChatOSCClient,
+    VRChatOSCStreamer
+)
+
 __all__ = [
+    # Metrics
     'compute_mse',
     'compute_mae',
     'compute_rmse',
@@ -23,5 +30,10 @@ __all__ = [
     'compute_symmetry_error',
     'compute_correlation',
     'compute_all_metrics',
-    'MetricsTracker'
+    'MetricsTracker',
+
+    # OSC
+    'OSCMessage',
+    'VRChatOSCClient',
+    'VRChatOSCStreamer'
 ]

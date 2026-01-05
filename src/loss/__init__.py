@@ -11,11 +11,25 @@ from .custom_losses import (
     AdaptiveLossWeighting
 )
 
+from .vrc_losses import (
+    VRCUnifiedExpressionLoss,
+    TongueActivationLoss,
+    MultiAngleConsistencyLoss,
+    IRISGuidedLoss
+)
+
 __all__ = [
+    # Base losses
     'SymmetryLoss',
     'TemporalSmoothingLoss',
     'PhysicalConstraintLoss',
     'PerceptualBlendshapeLoss',
     'CombinedBlendshapeLoss',
-    'AdaptiveLossWeighting'
+    'AdaptiveLossWeighting',
+
+    # VRC losses
+    'VRCUnifiedExpressionLoss',
+    'TongueActivationLoss',
+    'MultiAngleConsistencyLoss',
+    'IRISGuidedLoss'
 ]

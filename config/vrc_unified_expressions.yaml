@@ -1,0 +1,61 @@
+# VRC Unified Expressions Training Configuration
+# Optimized for VRChat avatars with full UE support (142 parameters)
+
+# Model architecture
+model:
+  model_type: vrc  # VRC-specific model
+  num_landmarks: 468  # MediaPipe
+  embed_dim: 320  # Larger for VRC complexity
+  num_transformer_layers: 8  # More layers for 142 parameters
+  num_heads: 10
+  seq_len: 20  # Longer for smoother VRC animations
+  dropout: 0.15
+  bidirectional: true  # Use bidirectional for offline training
+
+  # VRC-specific features
+  use_tongue_detector: true
+  use_iris_tracker: true
+  use_tremor_detector: true
+
+# Loss function configuration
+loss:
+  reconstruction_weight: 1.0
+  symmetry_weight: 0.3  # Lower for R18 asymmetry
+  smoothing_weight: 0.5  # Higher for VRC stability
+  tongue_weight: 0.8  # Important for VRC
+  gaze_weight: 0.7  # Important for immersion
+  use_importance_weighting: true  # Weight important parameters higher
+
+# Data configuration
+data:
+  train_path: data/vrc_train.hdf5
+  val_path: data/vrc_val.hdf5
+  format: hdf5
+  augment_train: true
+
+  # Multi-angle data support
+  use_multi_angle: true
+  num_angles: 4  # Front, side-left, top, side-right
+
+# Training configuration
+training:
+  output_dir: outputs/vrc_unified_expressions
+  num_epochs: 150  # VRC needs more epochs
+  batch_size: 48  # Adjusted for larger model on RTX 4080
+  num_workers: 6
+  use_amp: true  # Mixed precision
+  save_interval: 5
+  early_stopping_patience: 25
+
+# Optimizer configuration
+optimizer:
+  type: adamw
+  lr: 0.00005  # Lower LR for stability
+  weight_decay: 0.02
+  betas: [0.9, 0.999]
+
+# Learning rate scheduler
+scheduler:
+  type: cosine
+  T_max: 150
+  eta_min: 0.000001

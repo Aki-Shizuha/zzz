@@ -15,12 +15,13 @@ scikit-learn>=1.2.0
 # Visualization
 matplotlib>=3.7.0
 
+# VRC/Real-time tracking dependencies
+opencv-python>=4.8.0
+mediapipe>=0.10.0  # For face landmark detection
+
 # Optional: For Jupyter notebooks
 jupyter>=1.0.0
 ipywidgets>=8.0.0
-
-# Optional: For OpenSeeFace/MediaPipe integration
-# mediapipe>=0.10.0  # Uncomment if using MediaPipe
 
 # Development dependencies
 pytest>=7.3.0
